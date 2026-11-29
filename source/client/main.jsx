@@ -62,6 +62,7 @@ function App() {
   }
 function exitRoom(){
   if(callSketch !=null){
+    callSketch.disconnect();
     callSketch.remove();
     callSketch = null;
   }

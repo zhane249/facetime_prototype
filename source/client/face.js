@@ -50,7 +50,7 @@ export function sketch(p, roomCode) {
     otherIsDrawing = false;
     hasDrawing = false;
     otherVideo = null;
-    
+
     for (let i=0; i<pawImages.length; i++){
       pawprints.push(p.loadImage(pawImages[i]));
     }
@@ -268,4 +268,15 @@ if (overSmallVideo(x, y) && otherVideo != null) {
       p5lm.send(JSON.stringify({ action: "clear" }));
     }
   };
+
+p.disconnect = function(){
+for (let i = 0; i < p5lm.simplepeers.length; i++) {
+if (
+  p5lm.simplepeers[i] != null) {
+p5lm.simplepeers[i].simplepeer.destroy();
+}
+}
+};
+
+
 }
