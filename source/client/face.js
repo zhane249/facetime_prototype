@@ -62,7 +62,7 @@ export function sketch(p, roomCode) {
       p5lm.on("data", gotData);
     });
     myVideo.elt.muted = true;
-    p.frameRate(120);
+    p.frameRate(30);
 
 //greenpaw
 greenPaw = p.createButton("");
@@ -73,6 +73,8 @@ greenPaw.mousePressed(function(){
   if ((stage ==2 || stage ==4)&&
 otherVideo !=null&& p5lm){
   stage = 3;
+  console.log("Sending drawingStart")
+
   p5lm.send(JSON.stringify({
     action: "drawingStart"
   }));
@@ -113,6 +115,7 @@ doneButton.mousePressed(function(){
 
   function gotData(rawData, id) {
     let data = JSON.parse(rawData);
+    console.log("received data:", data)
     if (data.action == "clear") {
       otherPaintLayer.clear();
     } else if (data.action == "draw") {
@@ -206,7 +209,7 @@ function pawAnimation(){
       }
       pawTimer = p.millis();
     }
-    if(pawprints[pawFrane].width<=1){
+    if(pawprints[pawFrame].width<=1){
       return;
     }
     p.image(
