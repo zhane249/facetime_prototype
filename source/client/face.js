@@ -45,6 +45,12 @@ export function sketch(p, roomCode) {
   p.setup = function () {
     p.createCanvas(p.windowWidth, p.windowHeight);
     pawprints =[];
+    stage = 2;
+    otherInMain = true;
+    otherIsDrawing = false;
+    hasDrawing = false;
+    otherVideo = null;
+    
     for (let i=0; i<pawImages.length; i++){
       pawprints.push(p.loadImage(pawImages[i]));
     }
@@ -111,6 +117,8 @@ doneButton.mousePressed(function(){
 
   function gotStream(stream, id) {
     otherVideo = stream;
+    console.log("other device connected", id);
+    console.log("other video:", otherVideo)
   }
 
   function gotData(rawData, id) {
