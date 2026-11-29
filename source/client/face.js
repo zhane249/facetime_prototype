@@ -23,13 +23,13 @@ let pawInterval = 500;
 let otherIsDrawing = false;
 
 export function sketch(p, roomCode) {
-  p.preload = function(){
- for (let i = 1; i<7; i++){
-  pawprints.push(
-    p.loadImage("./images/pawprint" +i+".png")
-  )
- }
-  }
+//   p.preload = function(){
+//  for (let i = 1; i<7; i++){
+//   pawprints.push(
+//     p.loadImage("./images/pawprint" +i+".png")
+//   )
+//  }
+//   }
   p.setup = function () {
     p.createCanvas(p.windowWidth, p.windowHeight);
     paintLayer = p.createGraphics(p.windowWidth, p.windowHeight);
@@ -126,7 +126,7 @@ doneButton.mousePressed(function(){
     } else if (stage == 3) {
       drawMode();
     }
-    pawAnimation();
+    // pawAnimation();
   };
 
   function viewMode() {
