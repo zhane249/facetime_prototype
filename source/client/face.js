@@ -1,5 +1,16 @@
 //streaming video reference from https://github.com/vanevery/p5LiveMedia/tree/master
 
+
+import paw1 from "./images/pawprint1.png"
+import paw2 from "./images/pawprint2.png"
+import paw3 from "./images/pawprint3.png"
+import paw4 from "./images/pawprint4.png"
+import paw5 from "./images/pawprint5.png"
+import paw6 from "./images/pawprint6.png"
+import paw7 from "./images/pawprint7.png"
+
+
+
 let myVideo = null;
 let otherVideo = null;
 let paintLayer;
@@ -15,6 +26,7 @@ let doneButton;
 let deleteButton;
 //paw anim
 let pawprints =[];
+let pawImages = [paw1, paw2, paw3, paw4, paw5, paw6, paw7]
 let pawFrame = 0;
 let pawTimer = 0;
 let pawInterval = 500;
@@ -32,8 +44,16 @@ export function sketch(p, roomCode) {
 //   }
   p.setup = function () {
     p.createCanvas(p.windowWidth, p.windowHeight);
+    pawprints =[];
+    for (let i=0; i<pawImages.length; i++){
+      pawprints.push(p.loadImage(pawImages[i]));
+    }
     paintLayer = p.createGraphics(p.windowWidth, p.windowHeight);
     otherPaintLayer = p.createGraphics(p.windowWidth, p.windowHeight);
+
+
+
+
     let constraints = { audio: true, video: true };
 
     myVideo = p.createCapture(p.VIDEO, function (stream) {
@@ -126,7 +146,7 @@ doneButton.mousePressed(function(){
     } else if (stage == 3) {
       drawMode();
     }
-    // pawAnimation();
+    pawAnimation();
   };
 
   function viewMode() {
@@ -178,13 +198,16 @@ doneButton.mousePressed(function(){
   }
 //animation paw indicator
 function pawAnimation(){
-  if(otherIsDrawing == true){
+  if(otherIsDrawing == true && pawprints.length ==7){
     if(p.millis() - pawTimer >=pawInterval){
       pawFrame = pawFrame+1;
       if(pawFrame >=pawprints.length){
         pawFrame =0;
       }
       pawTimer = p.millis();
+    }
+    if(pawprints[pawFrane].width<=1){
+      return;
     }
     p.image(
       pawprints[pawFrame],
