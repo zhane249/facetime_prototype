@@ -6,14 +6,19 @@ let paintLayer;
 let p5lm;
 let otherPaintLayer;
 let otherInMain = true;
-let mainVideo =null;
+let mainVideo = null;
 let smallVideo = null;
+let stage = 2;
+let hasDrawing = false;
+let greenPaw;
+let doneButton;
+let deleteButton;
 
 export function sketch(p, roomCode) {
   p.setup = function () {
     p.createCanvas(p.windowWidth, p.windowHeight);
-    paintLayer = p.createGraphics(p.windowWidth, p.windowHeight);;
-    otherPaintLayer = p.createGraphics(p.windowWidth, p.windowHeight);;
+    paintLayer = p.createGraphics(p.windowWidth, p.windowHeight);
+    otherPaintLayer = p.createGraphics(p.windowWidth, p.windowHeight);
     let constraints = { audio: true, video: true };
 
     myVideo = p.createCapture(p.VIDEO, function (stream) {
@@ -47,41 +52,50 @@ export function sketch(p, roomCode) {
   }
   //if in viewmode, run viewmode function in p.draw
   p.draw = function () {
-//switching two cameras
-p.background(0);
-if(otherInMain === true && otherVideo !=null){
-  mainVideo = otherVideo;
-  smallVideo = myVideo;
-}else{
-  mainVideo = myVideo;
-  smallVideo = otherVideo;
-}
+    //switching two cameras
+    p.background(0);
+    if (stage == 2 || stage == 4) {
+      viewMode();
+    } else if (stage == 3) {
+      drawMode();
+    }
+  };
 
-// //main camera
-// if(mainVideo !== null){
-//   p.image(mainVideo, 0, 0, p.width, p.height);
-// }
-// //smaller camera
-// if (smallVideo !== null){
-//   p.image(smallVideo, p.width - 170, 20, 150,200);
-// }
-
-//main cam
-    if (mainVideo != null) {
+  function viewMode() {
+    //switcharoo
+    if (otherInMain === true && otherVideo != null) {
+      mainVideo = otherVideo;
+      smallVideo = myVideo;
+    } else {
+      mainVideo = myVideo;
+      smallVideo = otherVideo;
+    }
+    //main camera
+    if (mainVideo !== null) {
       p.image(mainVideo, 0, 0, p.width, p.height);
     }
-//small cam
-    if (smallVideo != null) {
+    if (mainVideo == otherVideo && otherVideo != null) {
+      p.image(paintLayer, 0, 0);
+    } else {
+      p.image(otherPaintLayer, 0, 0);
+    }
+    //smaller camera
+    if (smallVideo !== null) {
       p.image(smallVideo, p.width - 170, 20, 150, 200);
     }
-//drawmode function only active
+  }
+  function drawMode() {
+    if (otherVideo != null) {
+      p.image(otherVideo, 0, 0, p.width, p.height);
+    }
+
     //painting
-    if (p.mouseIsPressed && p5lm && !overSmallVideo(p.mouseX, p.mouseY)) {
+    if (p.mouseIsPressed && p5lm && !otherVideo != null) {
       paintLayer.stroke(64, 224, 208);
       paintLayer.strokeWeight(5);
       //previous positions reference https://p5js.org/reference/p5/pmouseX/
       paintLayer.line(p.pmouseX, p.pmouseY, p.mouseX, p.mouseY);
-
+      hasDrawing = true;
       let data = {
         action: "draw",
         pmouseX: p.pmouseX,
@@ -91,45 +105,40 @@ if(otherInMain === true && otherVideo !=null){
       };
       p5lm.send(JSON.stringify(data));
     }
-    //layer OVERLAYimage
-    p.image(otherPaintLayer,0, 0);
+    //display
     p.image(paintLayer, 0, 0);
-  };
-  //ending p.draw
+  }
 
   //detecting small cam slot
-function overSmallVideo(x,y){
-  return(
-    x >=p.width - 170&&
-    x<= p.width - 20&&
-    y>=20&&
-    y <=220
-  );
-}
-//switching slots
-function switchCamera(x,y){
-  if(overSmallVideo(x,y)&& otherVideo !=null){
-    otherInMain = !otherInMain;
+  function overSmallVideo(x, y) {
+    return x >= p.width - 170 && x <= p.width - 20 && y >= 20 && y <= 220;
   }
-}
-
-//mouse for pc
-p.mousePressed = function(){
-  switchCamera(p.mouseX, p.mouseY);
-};
-//touch for phone
-p.touchStarted = function(){
- if(p.touches.length>0){
-  let x = p.touches[0].x;
-  let y = p.touches[0].y;
-
-  if(overSmallVideo(x,y)){
-    switchCamera(x,y);
-    return false;
+  //switching slots
+  function switchCamera(x, y) {
+    if(stage ==2 || stage ==4){
+if (overSmallVideo(x, y) && otherVideo != null) {
+      otherInMain = !otherInMain;
+    }
+    
+    }
   }
- }
-}
 
+  //mouse for pc
+  p.mousePressed = function () {
+    switchCamera(p.mouseX, p.mouseY);
+  };
+  //touch for phone
+  p.touchStarted = function () {
+    if ((stage ==2 || stage==4) && p.touches.length >0) {
+      let x = p.touches[0].x;
+      let y = p.touches[0].y;
+
+      if (overSmallVideo(x, y)) {
+        switchCamera(x, y);
+        return false;
+      }
+    }
+  };
 
   p.keyPressed = function () {
     if (p.key === " " && p5lm) {
