@@ -1,11 +1,13 @@
 //streaming video reference from https://github.com/vanevery/p5LiveMedia/tree/master
 
 let myVideo = null;
-let otherVideo;
+let otherVideo = null;
 let paintLayer;
 let p5lm;
 let otherPaintLayer;
-
+let otherInMain = true;
+let mainVideo =null;
+let smallVideo = null;
 
 export function sketch(p, roomCode) {
   p.setup = function () {
@@ -45,18 +47,36 @@ export function sketch(p, roomCode) {
   }
   //if in viewmode, run viewmode function in p.draw
   p.draw = function () {
-    if (myVideo != null) {
-      p.image(myVideo, 0, 0, p.width, p.height);
-      p.text("My Video", 10, 10);
-    }
+//switching two cameras
+p.background(0);
+if(otherInMain === true && otherVideo !=null){
+  mainVideo = otherVideo;
+  smallVideo = myVideo;
+}else{
+  mainVideo = myVideo;
+  smallVideo = otherVideo;
+}
 
-    if (otherVideo != null) {
-      p.image(otherVideo, 0, 0, 100, 100);
-      p.text("Their Video", p.width / 2 + 10, 10);
+// //main camera
+// if(mainVideo !== null){
+//   p.image(mainVideo, 0, 0, p.width, p.height);
+// }
+// //smaller camera
+// if (smallVideo !== null){
+//   p.image(smallVideo, p.width - 170, 20, 150,200);
+// }
+
+//main cam
+    if (mainVideo != null) {
+      p.image(mainVideo, 0, 0, p.width, p.height);
+    }
+//small cam
+    if (smallVideo != null) {
+      p.image(smallVideo, p.width - 170, 20, 150, 200);
     }
 //drawmode function only active
     //painting
-    if (p.mouseIsPressed && p5lm) {
+    if (p.mouseIsPressed && p5lm && !overSmallVideo(p.mouseX, p.mouseY)) {
       paintLayer.stroke(64, 224, 208);
       paintLayer.strokeWeight(5);
       //previous positions reference https://p5js.org/reference/p5/pmouseX/
@@ -72,9 +92,44 @@ export function sketch(p, roomCode) {
       p5lm.send(JSON.stringify(data));
     }
     //layer OVERLAYimage
-    p.image(otherPaintLayer, -p.width / 2, 0);
+    p.image(otherPaintLayer,0, 0);
     p.image(paintLayer, 0, 0);
   };
+  //ending p.draw
+
+  //detecting small cam slot
+function overSmallVideo(x,y){
+  return(
+    x >=p.width - 170&&
+    x<= p.width - 20&&
+    y>=20&&
+    y <=220
+  );
+}
+//switching slots
+function switchCamera(x,y){
+  if(overSmallVideo(x,y)&& otherVideo !=null){
+    otherInMain = !otherInMain;
+  }
+}
+
+//mouse for pc
+p.mousePressed = function(){
+  switchCamera(p.mouseX, p.mouseY);
+};
+//touch for phone
+p.touchStarted = function(){
+ if(p.touches.length>0){
+  let x = p.touches[0].x;
+  let y = p.touches[0].y;
+
+  if(overSmallVideo(x,y)){
+    switchCamera(x,y);
+    return false;
+  }
+ }
+}
+
 
   p.keyPressed = function () {
     if (p.key === " " && p5lm) {

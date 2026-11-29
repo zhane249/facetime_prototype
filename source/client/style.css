@@ -24,3 +24,7 @@ h1{
 video{
     display: none;
 }
+
+canvas{
+    touch-action: none;
+}

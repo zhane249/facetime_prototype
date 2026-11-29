@@ -17,6 +17,7 @@ let root = createRoot(document.getElementById("app"));
 root.render(<App />);
 
 let roomCode = "";
+let callSketch = null;
 // Component for defining the app
 function App() {
   let [socket, setSocket] = useState(null);
@@ -56,10 +57,18 @@ function App() {
     if (code.trim() != "" && !joined) {
       roomCode = code.trim();
       setJoined(true);
-      new p5((p)=> sketch(p, roomCode));
+      callSketch = new p5((p)=> sketch(p, roomCode));
     }
   }
-
+function exitRoom(){
+  if(callSketch !=null){
+    callSketch.remove();
+    callSketch = null;
+  }
+  setJoined(false);
+  setCode("");
+  roomCode = "";
+}
   return (
     <>
       <h1>Fafil Prototype</h1>
@@ -82,7 +91,12 @@ function App() {
       )}
 
       {joined == true && (
+        <div className = "callScreen">
         <p>Call code: {code}</p>
+        <button onClick={exitRoom}>
+          Exit
+        </button>
+        </div>
       )}
     </>
   );
