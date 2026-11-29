@@ -13,8 +13,23 @@ let hasDrawing = false;
 let greenPaw;
 let doneButton;
 let deleteButton;
+//paw anim
+let pawprints =[];
+let pawFrame = 0;
+let pawTimer = 0;
+let pawInterval = 500;
+
+//other drawing status
+let otherIsDrawing = false;
 
 export function sketch(p, roomCode) {
+  p.preload = function(){
+ for (let i = 1; i<7; i++){
+  pawprints.push(
+    p.loadImage("./images/pawprint" +i+".png")
+  )
+ }
+  }
   p.setup = function () {
     p.createCanvas(p.windowWidth, p.windowHeight);
     paintLayer = p.createGraphics(p.windowWidth, p.windowHeight);
@@ -28,6 +43,48 @@ export function sketch(p, roomCode) {
     });
     myVideo.elt.muted = true;
     p.frameRate(120);
+
+//greenpaw
+greenPaw = p.createButton("");
+greenPaw.class("greenPaw");
+greenPaw.attribute("aria-label", "Start Drawing");
+
+greenPaw.mousePressed(function(){
+  if ((stage ==2 || stage ==4)&&
+otherVideo !=null&& p5lm){
+  stage = 3;
+  p5lm.send(JSON.stringify({
+    action: "drawingStart"
+  }));
+  greenPaw.hide();
+  doneButton.show();
+}
+})
+
+//done drawing
+doneButton = p.createButton("Done");
+doneButton.class("doneButton");
+doneButton.hide();
+doneButton.mousePressed(function(){
+  if(hasDrawing == true){
+    stage = 4;
+  }else{
+    stage =2;
+  }
+  if(p5lm){
+    p5lm.send(JSON.stringify({
+      action: "drawingEnd"
+    }))
+  }
+  doneButton.hide();
+ if (otherIsDrawing == false){
+  greenPaw.show();
+ }
+})
+
+
+
+
   };
 
   function gotStream(stream, id) {
@@ -48,6 +105,16 @@ export function sketch(p, roomCode) {
         data.mouseX,
         data.mouseY,
       );
+    }else if(data.action =="drawingStart"){
+      otherIsDrawing = true;
+      pawFrame = 0;
+      pawTimer = p.millis();
+      greenPaw.hide();
+    }else if(data.action =="drawingEnd"){
+      otherIsDrawing = false;
+      if(stage ==2 || stage ==4){
+        greenPaw.show();
+      }
     }
   }
   //if in viewmode, run viewmode function in p.draw
@@ -59,6 +126,7 @@ export function sketch(p, roomCode) {
     } else if (stage == 3) {
       drawMode();
     }
+    pawAnimation();
   };
 
   function viewMode() {
@@ -108,6 +176,26 @@ export function sketch(p, roomCode) {
     //display
     p.image(paintLayer, 0, 0);
   }
+//animation paw indicator
+function pawAnimation(){
+  if(otherIsDrawing == true){
+    if(p.millis() - pawTimer >=pawInterval){
+      pawFrame = pawFrame+1;
+      if(pawFrame >=pawprints.length){
+        pawFrame =0;
+      }
+      pawTimer = p.millis();
+    }
+    p.image(
+      pawprints[pawFrame],
+      p.width/2 -50, 15, 100, 40
+    )
+  }
+}
+
+
+
+
 
   //detecting small cam slot
   function overSmallVideo(x, y) {

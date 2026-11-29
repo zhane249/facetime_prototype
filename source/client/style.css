@@ -28,3 +28,34 @@ video{
 canvas{
     touch-action: none;
 }
+
+.greenPaw{
+    position:absolute;
+    top: 15px;
+    left: 50px;
+    transform: translateX(-50%);
+    width: 45px;
+    height:45px;
+    background-image: url("./images/paw.png");
+    background-size: contain;
+    background-repeat: no repeat;
+    background-position: center;
+    background-color: transparent;
+
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    z-index: 100;
+    touch-action: manipulation
+}
+.doneButton{
+    position: absolute;
+    top: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color:brown;
+    color: wheat;
+    border-radius: none;
+    cursor: pointer;
+    z-index: 100;
+}
