@@ -82,12 +82,15 @@ console.log("Canvas size:", p.width, p.height);
 
     let constraints = { audio: true, video: true };
 
-    myVideo = p.createCapture(p.VIDEO, function (stream) {
+    myVideo = p.createCapture(constraints, function (stream) {
       p5lm = new p5LiveMedia(p, "CAPTURE", stream, roomCode);
       p5lm.on("stream", gotStream);
       p5lm.on("data", gotData);
     });
     myVideo.elt.muted = true;
+    myVideo.elt.playsInline = true;
+myVideo.elt.autoplay = true;
+myVideo.hide();
     p.frameRate(30);
 
 //greenpaw
@@ -180,10 +183,21 @@ yellowButton.mousePressed(function(){
   };
 
   function gotStream(stream, id) {
-    otherVideo = stream;
-    console.log("other device connected", id);
-    console.log("other video:", otherVideo)
-  }
+  otherVideo = stream;
+
+  otherVideo.elt.muted = false;
+  otherVideo.elt.volume = 1;
+  otherVideo.elt.playsInline = true;
+  otherVideo.elt.autoplay = true;
+
+  otherVideo.hide();
+
+  otherVideo.elt.play().catch(function(error){
+    console.log("Video playback error:", error);
+  });
+
+  console.log("other device connected", id);
+}
 
   function gotData(rawData, id) {
     let data = JSON.parse(rawData);
