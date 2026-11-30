@@ -51,7 +51,7 @@ export function sketch(p, roomCode) {
 //  }
 //   }
   p.setup = function () {
-    p.createCanvas(p.windowWidth, p.windowHeight);
+    p.createCanvas(window.innerWidth, window.innerHeight);
     pawprints =[];
     stage = 2;
     otherInMain = true;
@@ -62,8 +62,8 @@ export function sketch(p, roomCode) {
     for (let i=0; i<pawImages.length; i++){
       pawprints.push(p.loadImage(pawImages[i]));
     }
-    paintLayer = p.createGraphics(p.windowWidth, p.windowHeight);
-    otherPaintLayer = p.createGraphics(p.windowWidth, p.windowHeight);
+    paintLayer = p.createGraphics(p.width, p.height);
+    otherPaintLayer = p.createGraphics(p.width, p.height);
 
 
 
@@ -144,7 +144,7 @@ blueButton.class("blueButton");
 blueButton.hide();
 
 blueButton.mousePressed(function(){
-  currentColor = "#40E0D0";
+  currentColor = "#5a8cf8";
 });
 
 //red paint
@@ -260,7 +260,7 @@ if(stage == 3){
 
     //painting
    if (p.mouseIsPressed && p5lm && otherVideo != null
-    && p.mouseY < p.height - 100
+    && p.mouseY < p.height - 140
     && p.mouseY > 110) {
       paintLayer.stroke(currentColor);
       paintLayer.strokeWeight(7);

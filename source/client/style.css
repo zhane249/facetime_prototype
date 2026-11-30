@@ -61,6 +61,8 @@ canvas{
     position: fixed;
     top:0;
     left: 0;
+    width: 100vw !important;
+    height: 100dvh !important;
     display: block;
     touch-action: none;
 }
@@ -118,9 +120,9 @@ canvas{
 .redButton,
 .yellowButton{
     position: fixed;
-    bottom: 30px;
-    width: 60px;
-    height: 60px;
+    bottom: 40px;
+    width: 90px;
+    height: 90px;
 
     background-size: contain;
     background-position: center;
@@ -132,19 +134,20 @@ canvas{
     cursor: pointer;
     z-index: 999;
     touch-action: manipulation;
+    transform: translateX(-50%)
 }
 
 .blueButton{
-    left: calc(50% - 100px);
+    left: 25%;
     background-image: url("./images/bluepaint.png");
 }
 
 .redButton{
-    left: calc(50% - 30px);
+    left: 50%;
     background-image: url("./images/redpaint.png");
 }
 
 .yellowButton{
-    left: calc(50% + 40px);
+    left: 75%;
     background-image: url("./images/yellowpaint.png");
 }
