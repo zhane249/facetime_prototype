@@ -74,6 +74,43 @@ canvas{
     z-index: 1000;
     color: white;
 }
+.exitButton{
+    position: fixed;
+    bottom: 15px;
+    left: 15px;
+
+    padding: 6px 15px;
+    font-size: 12px;
+
+    background-color: rgba(255, 165, 70, 0.55);
+    color: #8c4b16;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 50px;
+    backdrop-filter: blur(4px);
+
+    cursor: pointer;
+    z-index: 1001;
+    touch-action: manipulation;
+}
+.callCode{
+    position: fixed;
+    top: 20px;
+    left: 15px;
+
+    margin: 0;
+    padding: 6px 10px;
+    font-size: 11px;
+
+    background-color: rgba(245, 238, 220, 0.65);
+    color: #655b49;
+
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 50px;
+    backdrop-filter: blur(4px);
+
+    z-index: 1001;
+    pointer-events: none;
+}
 /* .greenPaw{
     position:fixed;
     top: 40px;

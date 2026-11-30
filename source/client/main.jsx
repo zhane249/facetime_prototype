@@ -93,8 +93,8 @@ function exitRoom(){
 
       {joined == true && (
         <div className = "callScreen">
-        <p>Call code: {code}</p>
-        <button onClick={exitRoom}>
+        <p className="callCode"> {code}</p>
+        <button className ="exitButton" onClick={exitRoom}>
           Exit
         </button>
         </div>
