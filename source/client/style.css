@@ -5,6 +5,11 @@
     justify-content: center;
     gap: 15px;
     height: 80vh;
+    width: 100vw;
+    background-image : url("./images/cover.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
 }
 .joinScreen input{
     width: 250px;
@@ -15,6 +20,10 @@
     padding: 12px 30px;
     font-size: 18px;
     cursor: pointer;
+}
+body{
+    margin: 0;
+    padding: 0;
 }
 
 h1{

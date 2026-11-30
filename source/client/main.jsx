@@ -72,7 +72,7 @@ function exitRoom(){
 }
   return (
     <>
-      <h1>Fafil Prototype</h1>
+      
 
       {joined == false && (
         <div className="joinScreen">
