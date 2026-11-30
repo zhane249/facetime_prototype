@@ -79,6 +79,7 @@ greenPaw.mousePressed(function(){
   if ((stage ==2 || stage ==4)&&
 otherVideo !=null&& p5lm){
   stage = 3;
+  otherInMain = true;
   console.log("Sending drawingStart")
 
   p5lm.send(JSON.stringify({
@@ -138,6 +139,8 @@ doneButton.mousePressed(function(){
       );
     }else if(data.action =="drawingStart"){
       otherIsDrawing = true;
+      otherInMain = false;
+
       pawFrame = 0;
       pawTimer = p.millis();
       greenPaw.hide();
@@ -189,7 +192,7 @@ doneButton.mousePressed(function(){
     }
 
     //painting
-    if (p.mouseIsPressed && p5lm && !otherVideo != null) {
+    if (p.mouseIsPressed && p5lm && otherVideo != null) {
       paintLayer.stroke(64, 224, 208);
       paintLayer.strokeWeight(5);
       //previous positions reference https://p5js.org/reference/p5/pmouseX/
@@ -237,7 +240,7 @@ function pawAnimation(){
   }
   //switching slots
   function switchCamera(x, y) {
-    if(stage ==2 || stage ==4){
+    if(stage ==2 || stage ==4 && otherIsDrawing == false){
 if (overSmallVideo(x, y) && otherVideo != null) {
       otherInMain = !otherInMain;
     }
