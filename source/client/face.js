@@ -235,16 +235,31 @@ if(stage == 3){
   redButton.hide();
   yellowButton.hide();
 }
-   //delete button and paw positioning
+ //delete button and paw positioning
 if(stage == 3 && hasDrawing == true){
   deleteButton.show();
-  deleteButton.style("left", "50%");
-  deleteButton.style("bottom", "130px");
+
+  deleteButton.style("left", "auto");
+  deleteButton.style("right", "15px");
+  deleteButton.style("top", "20px");
+  deleteButton.style("bottom", "auto");
+
+  deleteButton.style("width", "65px");
+  deleteButton.style("height", "65px");
+  deleteButton.style("transform", "none");
 
 }else if(stage == 4 && hasDrawing == true){
   deleteButton.show();
+
   deleteButton.style("left", "70%");
+  deleteButton.style("right", "auto");
+  deleteButton.style("top", "auto");
   deleteButton.style("bottom", "30px");
+
+  deleteButton.style("width", "160px");
+  deleteButton.style("height", "160px");
+  deleteButton.style("transform", "translateX(-50%)");
+
   greenPaw.style("left", "30%");
 
 }else{
