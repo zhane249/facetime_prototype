@@ -51,7 +51,7 @@ export function sketch(p, roomCode) {
 //  }
 //   }
   p.setup = function () {
-    p.createCanvas(window.innerWidth, window.innerHeight);
+    p.createCanvas(window.visualViewport.width, window.visualViewport.height);
     pawprints =[];
     stage = 2;
     otherInMain = true;
@@ -230,6 +230,29 @@ if(stage == 3){
     }
   };
 
+  //troublehshooting camera distortion
+function cameraCover(video, x, y, w, h){
+  let videoW = video.elt.videoWidth;
+  let videoH = video.elt.videoHeight;
+
+  if(videoW == 0 || videoH == 0){
+    return;
+  }
+
+  let scale = Math.max(w / videoW, h / videoH);
+
+  let cropW = w / scale;
+  let cropH = h / scale;
+
+  let cropX = (videoW - cropW) / 2;
+  let cropY = (videoH - cropH) / 2;
+
+  p.image(
+    video,
+    x, y, w, h,
+    cropX, cropY, cropW, cropH
+  );
+}
   function viewMode() {
     //switcharoo
     if (otherInMain === true && otherVideo != null) {
@@ -241,7 +264,7 @@ if(stage == 3){
     }
     //main camera
     if (mainVideo !== null) {
-      p.image(mainVideo, 0, 0, p.width, p.height);
+      cameraCover(mainVideo, 0, 0, p.width, p.height);
     }
     if (mainVideo == otherVideo && otherVideo != null) {
       p.image(paintLayer, 0, 0);
@@ -250,12 +273,12 @@ if(stage == 3){
     }
     //smaller camera
     if (smallVideo !== null) {
-      p.image(smallVideo, p.width - 170, 20, 150, 200);
+      cameraCover(smallVideo, p.width - 170, 20, 150, 200);
     }
   }
   function drawMode() {
     if (otherVideo != null) {
-      p.image(otherVideo, 0, 0, p.width, p.height);
+      cameraCover(otherVideo, 0, 0, p.width, p.height);
     }
 
     //painting
@@ -291,7 +314,7 @@ function pawAnimation(){
       }
       pawTimer = p.millis();
     }
-    if(pawprints[pawFrame].width<=1){
+    if(pawprints[pawFrame], 0, 15, p.width, p.width *0.4){
       return;
     }
     p.image(
@@ -306,9 +329,12 @@ function pawAnimation(){
 
 
   //detecting small cam slot
-  function overSmallVideo(x, y) {
-    return x >= p.width - 170 && x <= p.width - 20 && y >= 20 && y <= 220;
-  }
+ function overSmallVideo(x, y){
+  return x >= p.width - 110
+      && x <= p.width - 20
+      && y >= 20
+      && y <= 215;
+}
   //switching slots
   function switchCamera(x, y) {
     if((stage ==2 || stage ==4 )&& otherIsDrawing == false){
