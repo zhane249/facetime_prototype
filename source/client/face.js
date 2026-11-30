@@ -52,13 +52,18 @@ export function sketch(p, roomCode) {
 //   }
   p.setup = function () {
     // p.createCanvas(window.visualViewport.width, window.visualViewport.height);
-    let canvas = p.createCanvas(1, 1);
-canvas.id("callCanvas");
+//     let canvas = p.createCanvas(1, 1);
+// canvas.id("callCanvas");
 
-p.resizeCanvas(
-  canvas.elt.clientWidth,
-  canvas.elt.clientHeight
-);
+// p.resizeCanvas(
+//   canvas.elt.clientWidth,
+//   canvas.elt.clientHeight
+// );
+let app = document.getElementById("app");
+
+p.createCanvas(app.clientWidth, app.clientHeight);
+
+console.log("Canvas size:", p.width, p.height);
     pawprints =[];
     stage = 2;
     otherInMain = true;
