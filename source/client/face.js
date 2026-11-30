@@ -51,7 +51,14 @@ export function sketch(p, roomCode) {
 //  }
 //   }
   p.setup = function () {
-    p.createCanvas(window.visualViewport.width, window.visualViewport.height);
+    // p.createCanvas(window.visualViewport.width, window.visualViewport.height);
+    let canvas = p.createCanvas(1, 1);
+canvas.id("callCanvas");
+
+p.resizeCanvas(
+  canvas.elt.clientWidth,
+  canvas.elt.clientHeight
+);
     pawprints =[];
     stage = 2;
     otherInMain = true;
@@ -120,7 +127,8 @@ doneButton.mousePressed(function(){
 })
 
 //delete drawings
-deleteButton = p.createButton("Clear");
+deleteButton = p.createButton("");
+deleteButton.attribute("aria-label", "Clear Drawings");
 deleteButton.class("deleteButton");
 deleteButton.hide();
 
@@ -222,12 +230,14 @@ if(stage == 3){
   redButton.hide();
   yellowButton.hide();
 }
-    //delete button
-    if(hasDrawing == true){
-      deleteButton.show();
-    }else{
-      deleteButton.hide();
-    }
+    //delete button and paw positioning
+if(stage == 4 && hasDrawing == true){
+  deleteButton.show();
+  greenPaw.style("left", "30%");
+}else{
+  deleteButton.hide();
+  greenPaw.style("left", "50%");
+}
   };
 
   //troublehshooting camera distortion
@@ -273,7 +283,7 @@ function cameraCover(video, x, y, w, h){
     }
     //smaller camera
     if (smallVideo !== null) {
-      cameraCover(smallVideo, p.width - 170, 20, 150, 200);
+      cameraCover(smallVideo, p.width - 110, 20, 90, 195);
     }
   }
   function drawMode() {
@@ -306,21 +316,29 @@ function cameraCover(video, x, y, w, h){
   }
 //animation paw indicator
 function pawAnimation(){
-  if(otherIsDrawing == true && pawprints.length ==7){
-    if(p.millis() - pawTimer >=pawInterval){
-      pawFrame = pawFrame+1;
-      if(pawFrame >=pawprints.length){
-        pawFrame =0;
+  if(otherIsDrawing == true && pawprints.length == 7){
+
+    if(p.millis() - pawTimer >= pawInterval){
+      pawFrame = pawFrame + 1;
+
+      if(pawFrame >= pawprints.length){
+        pawFrame = 0;
       }
+
       pawTimer = p.millis();
     }
-    if(pawprints[pawFrame], 0, 15, p.width, p.width *0.4){
+
+    if(pawprints[pawFrame].width <= 1){
       return;
     }
+
     p.image(
       pawprints[pawFrame],
-      p.width/2 -50, 15, 100, 40
-    )
+      0,
+      15,
+      p.width,
+      p.width * 0.4
+    );
   }
 }
 

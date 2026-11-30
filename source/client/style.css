@@ -72,7 +72,7 @@ canvas{
     z-index: 1000;
     color: white;
 }
-.greenPaw{
+/* .greenPaw{
     position:fixed;
     top: 40px;
     left: 50px;
@@ -90,19 +90,58 @@ canvas{
     cursor: pointer;
     z-index: 100;
     touch-action: manipulation
+} */
+ .greenPaw,
+.deleteButton{
+    position: fixed;
+    top: auto;
+    bottom: 30px;
+
+    width: 160px;
+    height: 160px;
+
+    transform: translateX(-50%);
+
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: transparent;
+
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    z-index: 999;
+    touch-action: manipulation;
+}
+
+.greenPaw{
+    left: 30%;
+    background-image: url("./images/paw.png");
+}
+
+.deleteButton{
+    left: 70%;
+    background-image: url("./images/delete.png");
 }
 .doneButton{
     position: absolute;
-    top: 15px;
+    top: 20px;
     left: 50%;
     transform: translateX(-50%);
-    background-color:brown;
-    color: wheat;
-    border-radius: none;
+  padding: 12px 30px;
+    font-size: 18px;
+
+    background-color: rgba(130, 180, 100, 0.55);
+    color: #345c32;
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    border-radius: 50px;
+    backdrop-filter: blur(4px);
+
     cursor: pointer;
-    z-index: 100;
+    z-index: 999;
+    touch-action: manipulation;
 }
-.deleteButton{
+/* .deleteButton{
     position: fixed;
    bottom: 65px;
    left: calc(50% +100px);
@@ -115,7 +154,7 @@ canvas{
     cursor: pointer;
     z-index: 990;
     touch-action: manipulation
-}
+} */
 .blueButton,
 .redButton,
 .yellowButton{
@@ -150,4 +189,13 @@ canvas{
 .yellowButton{
     left: 75%;
     background-image: url("./images/yellowpaint.png");
+}
+#callCanvas{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100dvh;
+    display: block;
+    touch-action: none;
 }
