@@ -24,6 +24,14 @@ let hasDrawing = false;
 let greenPaw;
 let doneButton;
 let deleteButton;
+//paint color blobs
+let blueButton;
+let redButton;
+let yellowButton;
+let currentColor = "#40E0D0"
+
+
+
 //paw anim
 let pawprints =[];
 let pawImages = [paw1, paw2, paw3, paw4, paw5, paw6, paw7]
@@ -130,7 +138,32 @@ deleteButton.mousePressed(function(){
   }
 })
 
+//blue paint
+blueButton = p.createButton("");
+blueButton.class("blueButton");
+blueButton.hide();
 
+blueButton.mousePressed(function(){
+  currentColor = "#40E0D0";
+});
+
+//red paint
+redButton = p.createButton("");
+redButton.class("redButton");
+redButton.hide();
+
+redButton.mousePressed(function(){
+  currentColor = "#E85D5D";
+});
+
+//yellow paint
+yellowButton = p.createButton("");
+yellowButton.class("yellowButton");
+yellowButton.hide();
+
+yellowButton.mousePressed(function(){
+  currentColor = "#F5D547";
+});
   };
 
   function gotStream(stream, id) {
@@ -145,8 +178,8 @@ deleteButton.mousePressed(function(){
     if (data.action == "clear") {
       otherPaintLayer.clear();
     } else if (data.action == "draw") {
-      otherPaintLayer.stroke(64, 224, 208);
-      otherPaintLayer.strokeWeight(5);
+      otherPaintLayer.stroke(data.color);
+      otherPaintLayer.strokeWeight(7);
       //previous positions reference https://p5js.org/reference/p5/pmouseX/
       otherPaintLayer.line(
         data.pmouseX,
@@ -178,6 +211,17 @@ deleteButton.mousePressed(function(){
       drawMode();
     }
     pawAnimation();
+
+    //color button only stage 3
+if(stage == 3){
+  blueButton.show();
+  redButton.show();
+  yellowButton.show();
+}else{
+  blueButton.hide();
+  redButton.hide();
+  yellowButton.hide();
+}
     //delete button
     if(hasDrawing == true){
       deleteButton.show();
@@ -215,9 +259,11 @@ deleteButton.mousePressed(function(){
     }
 
     //painting
-    if (p.mouseIsPressed && p5lm && otherVideo != null) {
-      paintLayer.stroke(64, 224, 208);
-      paintLayer.strokeWeight(5);
+   if (p.mouseIsPressed && p5lm && otherVideo != null
+    && p.mouseY < p.height - 100
+    && p.mouseY > 110) {
+      paintLayer.stroke(currentColor);
+      paintLayer.strokeWeight(7);
       //previous positions reference https://p5js.org/reference/p5/pmouseX/
       paintLayer.line(p.pmouseX, p.pmouseY, p.mouseX, p.mouseY);
       hasDrawing = true;
@@ -228,6 +274,7 @@ deleteButton.mousePressed(function(){
         pmouseY: p.pmouseY,
         mouseX: p.mouseX,
         mouseY: p.mouseY,
+        color: currentColor,
       };
       p5lm.send(JSON.stringify(data));
     }
@@ -264,7 +311,7 @@ function pawAnimation(){
   }
   //switching slots
   function switchCamera(x, y) {
-    if(stage ==2 || stage ==4 && otherIsDrawing == false){
+    if((stage ==2 || stage ==4 )&& otherIsDrawing == false){
 if (overSmallVideo(x, y) && otherVideo != null) {
       otherInMain = !otherInMain;
     }

@@ -1,10 +1,12 @@
-html, body, #app{
+html, body{
     margin: 0;
     padding: 0;
     width: 100%;
-    min-height: 100dvh;
+    overflow: hidden;
 }
-
+#app{
+    width: 100%;
+}
 
 .joinScreen{
     display: flex;
@@ -26,11 +28,21 @@ box-sizing: border-box;
     width: 250px;
     padding: 15px;
     font-size: 18px;
+    background-color:  #f5eedc;
+     border: 1px solid #c9bea5;
+    border-radius: 15px;
+    color: #655b49;
+    outline: none;
 }
 .joinScreen button{
     padding: 12px 30px;
     font-size: 18px;
     cursor: pointer;
+     background-color: rgba(130, 180, 100, 0.55);
+    color: #345c32;
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    border-radius: 50px;
+    backdrop-filter: blur(4px);
 }
 body{
     margin: 0;
@@ -46,9 +58,19 @@ video{
 }
 
 canvas{
+    position: fixed;
+    top:0;
+    left: 0;
+    display: block;
     touch-action: none;
 }
-
+.callScreen{
+    position: fixed;
+    bottom: 15px;
+    left: 15px;
+    z-index: 1000;
+    color: white;
+}
 .greenPaw{
     position:absolute;
     top: 15px;
@@ -91,4 +113,38 @@ canvas{
     cursor: pointer;
     z-index: 990;
     touch-action: manipulation
+}
+.blueButton,
+.redButton,
+.yellowButton{
+    position: fixed;
+    bottom: 30px;
+    width: 60px;
+    height: 60px;
+
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: transparent;
+
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    z-index: 999;
+    touch-action: manipulation;
+}
+
+.blueButton{
+    left: calc(50% - 100px);
+    background-image: url("./images/bluepaint.png");
+}
+
+.redButton{
+    left: calc(50% - 30px);
+    background-image: url("./images/redpaint.png");
+}
+
+.yellowButton{
+    left: calc(50% + 40px);
+    background-image: url("./images/yellowpaint.png");
 }

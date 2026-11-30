@@ -76,7 +76,7 @@ function exitRoom(){
 
       {joined == false && (
         <div className="joinScreen">
-          <p>Enter your custom call code</p>
+        
 
           <input
             type="text"
