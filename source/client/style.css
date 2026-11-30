@@ -59,3 +59,16 @@ canvas{
     cursor: pointer;
     z-index: 100;
 }
+.deleteButton{
+    position: absolute;
+    top: 65px;
+    left: 50px;
+    transform: translateX(-50%);
+    background-color: brown;
+    color: wheat;
+    border: dashed;
+    padding: 8px 16px;
+    cursor: pointer;
+    z-index: 100;
+    touch-action: manipulation
+}

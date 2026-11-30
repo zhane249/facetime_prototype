@@ -111,7 +111,24 @@ doneButton.mousePressed(function(){
  }
 })
 
+//delete drawings
+deleteButton = p.createButton("Clear");
+deleteButton.class("deleteButton");
+deleteButton.hide();
 
+deleteButton.mousePressed(function(){
+  paintLayer.clear();
+  hasDrawing = false;
+  if(p5lm){
+    p5lm.send(JSON.stringify({
+      action: "clear"
+    }));
+  }
+  deleteButton.hide();
+  if(stage ==4){
+    stage = 2;
+  }
+})
 
 
   };
@@ -198,6 +215,7 @@ doneButton.mousePressed(function(){
       //previous positions reference https://p5js.org/reference/p5/pmouseX/
       paintLayer.line(p.pmouseX, p.pmouseY, p.mouseX, p.mouseY);
       hasDrawing = true;
+      deleteButton.show();
       let data = {
         action: "draw",
         pmouseX: p.pmouseX,
