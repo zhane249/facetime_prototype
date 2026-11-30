@@ -60,8 +60,8 @@ canvas{
     z-index: 100;
 }
 .deleteButton{
-    position: absolute;
-    top: 65px;
+    position: fixed;
+    top: 75px;
     left: 50px;
     transform: translateX(-50%);
     background-color: brown;
@@ -69,6 +69,6 @@ canvas{
     border: dashed;
     padding: 8px 16px;
     cursor: pointer;
-    z-index: 100;
+    z-index: 990;
     touch-action: manipulation
 }

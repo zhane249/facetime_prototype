@@ -178,6 +178,12 @@ deleteButton.mousePressed(function(){
       drawMode();
     }
     pawAnimation();
+    //delete button
+    if(hasDrawing == true){
+      deleteButton.show();
+    }else{
+      deleteButton.hide();
+    }
   };
 
   function viewMode() {
@@ -215,7 +221,7 @@ deleteButton.mousePressed(function(){
       //previous positions reference https://p5js.org/reference/p5/pmouseX/
       paintLayer.line(p.pmouseX, p.pmouseY, p.mouseX, p.mouseY);
       hasDrawing = true;
-      deleteButton.show();
+      // deleteButton.show();
       let data = {
         action: "draw",
         pmouseX: p.pmouseX,
