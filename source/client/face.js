@@ -80,7 +80,7 @@ console.log("Canvas size:", p.width, p.height);
 
 
 
-    let constraints = { audio: true, video: true };
+    let constraints = { audio: false, video: true };
 
     myVideo = p.createCapture(constraints, function (stream) {
       p5lm = new p5LiveMedia(p, "CAPTURE", stream, roomCode);
@@ -90,6 +90,13 @@ console.log("Canvas size:", p.width, p.height);
     myVideo.elt.muted = true;
     myVideo.elt.playsInline = true;
 myVideo.elt.autoplay = true;
+myVideo.elt.setAttribute("playsinline", "");
+
+myVideo.elt.addEventListener("loadedmetadata", function(){
+  myVideo.elt.play().catch(function(error){
+    console.log("Local playback error:", error);
+  });
+});
 myVideo.hide();
     p.frameRate(30);
 
@@ -283,27 +290,41 @@ if(stage == 3 && hasDrawing == true){
   };
 
   //troublehshooting camera distortion
-function cameraCover(video, x, y, w, h){
-  let videoW = video.elt.videoWidth;
-  let videoH = video.elt.videoHeight;
+// function cameraCover(video, x, y, w, h){
+//   let videoW = video.elt.videoWidth;
+//   let videoH = video.elt.videoHeight;
 
-  if(videoW == 0 || videoH == 0){
+//   if(videoW == 0 || videoH == 0){
+//     return;
+//   }
+// function cameraCover(video, x, y, w, h){
+//   if(video == null){
+//     return;
+//   }
+
+//   p.image(video, x, y, w, h);
+// }
+//   let scale = Math.max(w / videoW, h / videoH);
+
+//   let cropW = w / scale;
+//   let cropH = h / scale;
+
+//   let cropX = (videoW - cropW) / 2;
+//   let cropY = (videoH - cropH) / 2;
+
+//   p.image(
+//     video,
+//     x, y, w, h,
+//     cropX, cropY, cropW, cropH
+//   );
+// }
+//temporary camera troubleshooting
+function cameraCover(video, x, y, w, h){
+  if(video == null){
     return;
   }
 
-  let scale = Math.max(w / videoW, h / videoH);
-
-  let cropW = w / scale;
-  let cropH = h / scale;
-
-  let cropX = (videoW - cropW) / 2;
-  let cropY = (videoH - cropH) / 2;
-
-  p.image(
-    video,
-    x, y, w, h,
-    cropX, cropY, cropW, cropH
-  );
+  p.image(video, x, y, w, h);
 }
   function viewMode() {
     //switcharoo
@@ -430,12 +451,26 @@ if (overSmallVideo(x, y) && otherVideo != null) {
   };
 
 p.disconnect = function(){
-for (let i = 0; i < p5lm.simplepeers.length; i++) {
-if (
-  p5lm.simplepeers[i] != null) {
-p5lm.simplepeers[i].simplepeer.destroy();
-}
-}
+
+  if(p5lm && p5lm.simplepeers){
+    for(let i = 0; i < p5lm.simplepeers.length; i++){
+      if(p5lm.simplepeers[i] != null){
+        p5lm.simplepeers[i].simplepeer.destroy();
+      }
+    }
+  }
+
+  if(myVideo && myVideo.elt.srcObject){
+    let tracks = myVideo.elt.srcObject.getTracks();
+
+    for(let i = 0; i < tracks.length; i++){
+      tracks[i].stop();
+    }
+  }
+
+  myVideo = null;
+  otherVideo = null;
+  p5lm = null;
 };
 
 
