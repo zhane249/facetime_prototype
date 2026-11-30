@@ -235,10 +235,18 @@ if(stage == 3){
   redButton.hide();
   yellowButton.hide();
 }
-    //delete button and paw positioning
-if(stage == 4 && hasDrawing == true){
+   //delete button and paw positioning
+if(stage == 3 && hasDrawing == true){
   deleteButton.show();
+  deleteButton.style("left", "50%");
+  deleteButton.style("bottom", "130px");
+
+}else if(stage == 4 && hasDrawing == true){
+  deleteButton.show();
+  deleteButton.style("left", "70%");
+  deleteButton.style("bottom", "30px");
   greenPaw.style("left", "30%");
+
 }else{
   deleteButton.hide();
   greenPaw.style("left", "50%");
