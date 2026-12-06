@@ -1,14 +1,12 @@
-// Here's a basic React-based project
 import { createRoot } from "react-dom/client";
 
 import { useState, useEffect } from "react";
-import {sketch} from "./face";
+import { sketch } from "./face";
 let serverURL;
 
 if (import.meta.env.DEV) {
   serverURL = "ws://127.0.0.1:3000/";
 } else {
-  // REPLACE THIS WITH THE URL YOU GET FROM RENDER
   serverURL = "wss://facetime-prototype.onrender.com";
 }
 
@@ -44,8 +42,6 @@ function App() {
     newSocket.addEventListener("message", (event) => {
       // If your message is JSON, then parse it
       let data = JSON.parse(event.data);
-
-      // As a demo, display the last message as a JSON string
       setMessage(JSON.stringify(data));
     });
 
@@ -57,27 +53,23 @@ function App() {
     if (code.trim() != "" && !joined) {
       roomCode = code.trim();
       setJoined(true);
-      callSketch = new p5((p)=> sketch(p, roomCode));
+      callSketch = new p5((p) => sketch(p, roomCode));
     }
   }
-function exitRoom(){
-  if(callSketch !=null){
-    callSketch.disconnect();
-    callSketch.remove();
-    callSketch = null;
+  function exitRoom() {
+    if (callSketch != null) {
+      callSketch.disconnect();
+      callSketch.remove();
+      callSketch = null;
+    }
+    setJoined(false);
+    setCode("");
+    roomCode = "";
   }
-  setJoined(false);
-  setCode("");
-  roomCode = "";
-}
   return (
     <>
-      
-
       {joined == false && (
         <div className="joinScreen">
-        
-
           <input
             type="text"
             placeholder="Call code"
@@ -85,18 +77,16 @@ function exitRoom(){
             onChange={(event) => setCode(event.target.value)}
           />
 
-          <button onClick={joinCall}>
-            Join Call
-          </button>
+          <button onClick={joinCall}>Join Call</button>
         </div>
       )}
 
       {joined == true && (
-        <div className = "callScreen">
-        <p className="callCode"> {code}</p>
-        <button className ="exitButton" onClick={exitRoom}>
-          Exit
-        </button>
+        <div className="callScreen">
+          <p className="callCode"> {code}</p>
+          <button className="exitButton" onClick={exitRoom}>
+            Exit
+          </button>
         </div>
       )}
     </>
