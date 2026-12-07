@@ -185,7 +185,7 @@ export function sketch(p, roomCode) {
       currentColor = "#F5D547";
     });
   };
-
+//troubleshooting black screen
   function gotStream(stream, id) {
     otherVideo = stream;
 
