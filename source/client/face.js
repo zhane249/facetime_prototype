@@ -72,7 +72,7 @@ export function sketch(p, roomCode) {
     paintLayer = p.createGraphics(p.width, p.height);
     otherPaintLayer = p.createGraphics(p.width, p.height);
 
-    let constraints = { audio: false, video: true };
+    let constraints = { audio: true, video: true };
 
     myVideo = p.createCapture(constraints, function (stream) {
       p5lm = new p5LiveMedia(p, "CAPTURE", stream, roomCode);
@@ -284,7 +284,7 @@ export function sketch(p, roomCode) {
     }
   };
   
-  //temporary camera troubleshooting
+  //camera troubleshooting
   function cameraCover(video, x, y, w, h) {
     if (video == null) {
       return;
